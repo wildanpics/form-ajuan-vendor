@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Ajuan Pelatihan / Sertifikasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --primary-hover: #4338CA;
+            --bg: #F8FAFC;
+            --surface: #FFFFFF;
+            --text: #0F172A;
+            --text-soft: #64748B;
+            --border: #E2E8F0;
+            --radius: 16px;
+            --ring: rgba(79, 70, 229, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(at 0% 0%, hsla(253, 16%, 7%, 0.03) 0, transparent 50%),
+                radial-gradient(at 50% 0%, hsla(225, 39%, 30%, 0.03) 0, transparent 50%),
+                radial-gradient(at 100% 0%, hsla(339, 49%, 30%, 0.03) 0, transparent 50%);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2.5rem 1rem;
+        }
+
+        .form-container {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 3rem 2.5rem;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0, 0, 0, 0.02);
+            animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        h2 {
+            font-weight: 700;
+            color: var(--text);
+            font-size: 1.75rem;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: var(--text-soft);
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #334155;
+            font-size: 0.9rem;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="email"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            background: #F8FAFC;
+            color: var(--text);
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #94A3B8;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--ring);
+            background: #FFF;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .file-upload {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2.5rem 1rem;
+            border: 2px dashed #CBD5E1;
+            border-radius: 12px;
+            background: #F8FAFC;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary);
+            background: #EEF2FF;
+        }
+
+        .file-upload input[type="file"] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .upload-icon {
+            margin-bottom: 1rem;
+            color: var(--primary);
+            background: #E0E7FF;
+            padding: 12px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .file-upload-text {
+            color: var(--text);
+            font-weight: 600;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        .file-upload-hint {
+            color: var(--text-soft);
+            font-size: 0.85rem;
+            margin-top: 0.4rem;
+            text-align: center;
+        }
+
+        .file-list {
+            margin-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            background: #F1F5F9;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: var(--text);
+            font-weight: 500;
+            border: 1px solid var(--border);
+            animation: slideDown 0.2s ease-out forwards;
+        }
+
+        .file-item svg {
+            margin-right: 0.75rem;
+            color: var(--text-soft);
+            flex-shrink: 0;
+            width: 18px;
+        }
+
+        .dynamic-field {
+            display: none;
+            animation: slideDown 0.3s ease-out forwards;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 1.5rem;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn-submit:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(79, 70, 229, 0.25);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .loader {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 0.8s linear infinite;
+            margin-left: 0.5rem;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .btn-text.hidden {
+            visibility: hidden;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #10B981;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.3);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast.error {
+            background: #EF4444;
+            box-shadow: 0 10px 25px -5px rgba(239, 68, 68, 0.3);
+        }
+
+        .toast svg {
+            width: 20px;
+            height: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-container">
+        <div class="header-section">
+            <h2>Ajuan Pelatihan & Sertifikasi</h2>
+            <p class="subtitle">Lengkapi formulir di bawah ini untuk mengajukan.</p>
+        </div>
+        <form id="submissionForm" onsubmit="handleFormSubmit(event)">
+
+            <div class="form-group">
+                <label for="namaVendor">Nama Vendor</label>
+                <input type="text" id="namaVendor" required placeholder="Masukkan nama vendor">
+            </div>
+
+            <div class="form-group">
+                <label for="namaLsp">Nama LSP/TUK/PJK3</label>
+                <input type="text" id="namaLsp" required placeholder="Masukkan nama LSP/TUK/PJK3">
+                <div style="font-size: 0.85rem; color: var(--text-soft); margin-top: 0.4rem; line-height: 1.4;">Masukkan
+                    nama LSP/TUK yang terdaftar di BNSP. untuk sertifikasi BNSP dan nama PJK3 yang terdaftar di teman
+                    K3. untuk sertifikasi kemnaker</div>
+            </div>
+
+            <div class="form-group">
+                <label for="picVendor">PIC Vendor</label>
+                <input type="text" id="picVendor" required placeholder="Nama lengkap PIC">
+            </div>
+
+            <div class="form-group">
+                <label for="emailPic">Email PIC</label>
+                <input type="email" id="emailPic" required placeholder="nama@email.com">
+            </div>
+
+            <div class="form-group">
+                <label for="namaSertifikasi">Nama Sertifikasi</label>
+                <input type="text" id="namaSertifikasi" required placeholder="Masukkan nama sertifikasi">
+            </div>
+
+            <div class="form-group">
+                <label for="jenisSertifikasi">Jenis Sertifikasi</label>
+                <input type="text" id="jenisSertifikasi" required placeholder="Contoh: BNSP">
+            </div>
+
+            <div id="sertifikasiFields">
+                <div class="form-group">
+                    <label for="silabus">Silabus</label>
+                    <textarea id="silabus" required placeholder="Tuliskan detail silabus pelatihan..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="biaya">Biaya (Rp)</label>
+                    <input type="text" id="biaya" required placeholder="Contoh: 5.000.000">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="metodePelaksanaan">Metode Pelaksanaan</label>
+                <select id="metodePelaksanaan" required onchange="toggleMetodeFields()">
+                    <option value="" disabled selected>Pilih Metode...</option>
+                    <option value="Online">Online</option>
+                    <option value="Offline">Offline</option>
+                </select>
+            </div>
+
+            <div id="tempatField" class="form-group dynamic-field">
+                <label for="tempatPelaksanaan">Tempat Pelaksanaan</label>
+                <input type="text" id="tempatPelaksanaan" placeholder="Lokasi pelatihan (cth: Hotel Mulia)">
+            </div>
+
+            <div id="tanggalField" class="form-group dynamic-field">
+                <label for="tanggalPelaksanaan">Tanggal Pelaksanaan</label>
+                <input type="date" id="tanggalPelaksanaan">
+            </div>
+
+            <div class="form-group">
+                <label>Upload Brosur/Proposal/Screenshot LSP dan PJK3 (Bisa banyak file)</label>
+                <div class="file-upload" id="fileUploadContainer">
+                    <div class="upload-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </div>
+                    <div class="file-upload-text">Klik atau seret file ke sini</div>
+                    <div class="file-upload-hint">Format yang diizinkan: PDF, DOC, DOCX, JPG, PNG</div>
+                    <input type="file" id="brosurFile" multiple required accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                        onchange="updateFileName()">
+                </div>
+                <div id="fileListContainer" class="file-list"></div>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitBtn">
+                <span class="btn-text">Kirim Pengajuan</span>
+                <div class="loader"></div>
+            </button>
+
+        </form>
+    </div>
+
+    <div class="toast" id="toastMessage">
+        <svg id="toastIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+        <span id="toastText">Data berhasil dikirim!</span>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const biayaInput = document.getElementById('biaya');
+            biayaInput.addEventListener('input', function (e) {
+                // Hapus semua karakter yang bukan angka
+                let value = this.value.replace(/[^0-9]/g, '');
+                if (value) {
+                    // Format dengan titik sebagai pemisah ribuan
+                    this.value = parseInt(value, 10).toLocaleString('id-ID');
+                } else {
+                    this.value = '';
+                }
+            });
+        });
+
+        function toggleMetodeFields() {
+            const metode = document.getElementById('metodePelaksanaan').value;
+            const tempatContainer = document.getElementById('tempatField');
+            const tanggalContainer = document.getElementById('tanggalField');
+            const tempat = document.getElementById('tempatPelaksanaan');
+            const tanggal = document.getElementById('tanggalPelaksanaan');
+
+            if (metode === 'Offline') {
+                tempatContainer.style.display = 'block';
+                tempat.required = true;
+                tanggalContainer.style.display = 'block';
+                tanggal.required = true;
+            } else if (metode === 'Online') {
+                tempatContainer.style.display = 'none';
+                tempat.required = false;
+                tempat.value = '';
+                tanggalContainer.style.display = 'block';
+                tanggal.required = true;
+            } else {
+                tempatContainer.style.display = 'none';
+                tanggalContainer.style.display = 'none';
+                tempat.required = false;
+                tanggal.required = false;
+            }
+        }
+
+        function updateFileName() {
+            const fileInput = document.getElementById('brosurFile');
+            const fileListContainer = document.getElementById('fileListContainer');
+
+            fileListContainer.innerHTML = '';
+
+            if (fileInput.files.length > 0) {
+                Array.from(fileInput.files).forEach(file => {
+                    const fileItem = document.createElement('div');
+                    fileItem.className = 'file-item';
+                    fileItem.innerHTML = `
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+              <polyline points="13 2 13 9 20 9"></polyline>
+            </svg>
+            ${file.name}
+          `;
+                    fileListContainer.appendChild(fileItem);
+                });
+            }
+        }
+
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toastMessage');
+            const toastText = document.getElementById('toastText');
+            const toastIcon = document.getElementById('toastIcon');
+
+            toastText.textContent = message;
+
+            if (isError) {
+                toast.classList.add('error');
+                toastIcon.innerHTML = `
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        `;
+            } else {
+                toast.classList.remove('error');
+                toastIcon.innerHTML = `
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        `;
+            }
+
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+
+        function setBtnLoading(isLoading) {
+            const btn = document.getElementById('submitBtn');
+            const text = btn.querySelector('.btn-text');
+            const loader = btn.querySelector('.loader');
+
+            if (isLoading) {
+                btn.disabled = true;
+                text.classList.add('hidden');
+                loader.style.display = 'block';
+                text.style.position = 'absolute';
+            } else {
+                btn.disabled = false;
+                text.classList.remove('hidden');
+                loader.style.display = 'none';
+                text.style.position = 'relative';
+            }
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            setBtnLoading(true);
+
+            const fileInput = document.getElementById('brosurFile');
+            const files = fileInput.files;
+            const fileDataArray = [];
+
+            if (files.length > 0) {
+                let filesProcessed = 0;
+                Array.from(files).forEach(file => {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        fileDataArray.push({
+                            name: file.name,
+                            type: file.type,
+                            data: e.target.result
+                        });
+                        filesProcessed++;
+                        if (filesProcessed === files.length) {
+                            submitData(fileDataArray);
+                        }
+                    };
+                    reader.onerror = function () {
+                        setBtnLoading(false);
+                        showToast("Gagal membaca salah satu file!", true);
+                    };
+                    reader.readAsDataURL(file);
+                });
+            } else {
+                submitData([]);
+            }
+        }
+
+        function submitData(fileDataArray) {
+            const formData = {
+                namaVendor: document.getElementById('namaVendor').value,
+                namaLsp: document.getElementById('namaLsp').value,
+                picVendor: document.getElementById('picVendor').value,
+                emailPic: document.getElementById('emailPic').value,
+                namaSertifikasi: document.getElementById('namaSertifikasi').value,
+                jenisSertifikasi: document.getElementById('jenisSertifikasi').value,
+                silabus: document.getElementById('silabus').value,
+                biaya: document.getElementById('biaya').value.replace(/\./g, ''),
+                metodePelaksanaan: document.getElementById('metodePelaksanaan').value,
+                tempatPelaksanaan: document.getElementById('tempatPelaksanaan').value,
+                tanggalPelaksanaan: document.getElementById('tanggalPelaksanaan').value,
+                brosurFiles: fileDataArray
+            };
+
+            if (typeof google !== 'undefined' && google.script && google.script.run) {
+                // Memanggil fungsi server GAS
+                google.script.run
+                    .withSuccessHandler(function (response) {
+                        setBtnLoading(false);
+                        if (response.success) {
+                            showToast(response.message);
+                            document.getElementById('submissionForm').reset();
+                            updateFileName();
+                            toggleMetodeFields();
+                        } else {
+                            showToast(response.message, true);
+                        }
+                    })
+                    .withFailureHandler(function (error) {
+                        setBtnLoading(false);
+                        showToast("Terjadi kesalahan jaringan/server: " + error.message, true);
+                    })
+                    .processForm(formData);
+            } else {
+                // Fallback untuk testing lokal
+                setTimeout(() => {
+                    setBtnLoading(false);
+                    showToast("Pengajuan Anda berhasil terkirim!");
+                    document.getElementById('submissionForm').reset();
+                    updateFileName();
+                }, 1500);
+            }
+        }
+    </script>
+</body>
+
+</html>

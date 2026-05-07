@@ -1,0 +1,12 @@
+# Google Apps Script
+.clasp.json
+build/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local files
+node_modules/
+.env
