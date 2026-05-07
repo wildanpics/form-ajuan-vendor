@@ -526,8 +526,20 @@
             }
         }
 
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
         function handleFormSubmit(event) {
             event.preventDefault();
+            
+            const email = document.getElementById('emailPic').value;
+            if (!validateEmail(email)) {
+                showToast("Format email tidak valid!", true);
+                return;
+            }
+
             setBtnLoading(true);
 
             const fileInput = document.getElementById('brosurFile');
